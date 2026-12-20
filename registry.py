@@ -8,6 +8,7 @@ from agents import (
     travel_planner,
     multi_agent_flow,
     content_aggregator,
+    price_deal_finder,
 )
 
 
@@ -66,10 +67,26 @@ AGENTS = [
         key="sequential",
         name="Sequential Tasks Agents",
         icon="\U0001F9E9",
-        description="A three-step pipeline: Researcher, then Analyst, then Writer.",
+        description="A generic three-step pipeline: a Research Agent gathers facts "
+                    "from the web, an Analyst Agent finds the insights, and a "
+                    "Writer Agent turns them into a report.",
         run=sequential_tasks.run,
-        input_label="Topic to research",
-        placeholder="e.g. Electric vehicle market in India",
+        markdown_output=True,
+        fields=(
+            InputField("topic", "Topic", "text",
+                       placeholder="e.g. Electric vehicle market in India",
+                       required=True),
+            InputField("focus", "Focus", "select", default="General overview",
+                       options=("General overview", "Pros and cons",
+                                "Trends and outlook", "Beginner's guide")),
+            InputField("audience", "Audience", "select", default="General reader",
+                       options=("General reader", "Business decision-maker",
+                                "Student", "Technical reader")),
+            InputField("length", "Report length", "select",
+                       default="Medium (~400 words)",
+                       options=("Short (~200 words)", "Medium (~400 words)",
+                                "Long (~700 words)")),
+        ),
     ),
     AgentSpec(
         key="travel",
@@ -142,13 +159,41 @@ AGENTS = [
                                 "Slower: read full articles")),
         ),
     ),
+    AgentSpec(
+        key="pricedeal",
+        name="Price Deal Finder",
+        icon="\U0001F3F7\ufe0f",
+        description="Searches for listings and coupon news, reads prices, "
+                    "calculates the best deal in code, and a Deal Analyst agent "
+                    "gives buying advice.",
+        run=price_deal_finder.run,
+        markdown_output=True,
+        fields=(
+            InputField("product", "Product", "text",
+                       placeholder="e.g. Sony WH-1000XM5 headphones", required=True),
+            InputField("region", "Region", "select", default="Any",
+                       options=("Any", "India", "United States", "United Kingdom",
+                                "Canada", "Australia")),
+            InputField("budget", "Maximum budget (0 = no limit)", "number",
+                       default=0, min_value=0, max_value=10000000),
+            InputField("condition", "Condition", "select", default="Any",
+                       options=("Any", "New", "Refurbished", "Used")),
+            InputField("coupons", "Check deal and coupon news", "select",
+                       default="Yes", options=("Yes", "No")),
+            InputField("read_pages", "Reading depth", "select",
+                       default="Snippets only (fast)",
+                       options=("Snippets only (fast)",
+                                "Also read top listing pages (slower)")),
+            InputField("listing_urls", "Listing links to read (optional, one per line)",
+                       "textarea", placeholder="https://..."),
+        ),
+    ),
 ]
 
 # Agents you plan to add later (shown as "Coming soon" in the sidebar)
 PLANNED = [
     "Deep Research Agent",
     "Market Research",
-    "Price Deal Finder",
     "SaaS Pricing",
 ]
 

@@ -9,6 +9,7 @@ A collection of AI agents built with CrewAI, a local Ollama model (qwen2.5:7b) a
 - Travel Planning Agents: local expert, logistics planner and concierge build a day-by-day itinerary
 - Multi Agent Flow: Innovator, Analyst and Product Manager turn a market into a product brief
 - Content Aggregator: searches recent news, summarizes each article, and writes a digest with sources
+- Price Deal Finder: searches listings and coupon news, calculates the best price, and gives buying advice
 ## Project structure
 - `app.py` - Streamlit UI
 - `registry.py` - list of all agents and their input forms
