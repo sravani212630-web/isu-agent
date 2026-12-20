@@ -7,6 +7,7 @@ from agents import (
     sequential_tasks,
     travel_planner,
     multi_agent_flow,
+    content_aggregator,
 )
 
 
@@ -118,11 +119,33 @@ AGENTS = [
                        placeholder="e.g. 2-person team, 3-month timeline, low budget"),
         ),
     ),
+    AgentSpec(
+        key="aggregator",
+        name="Content Aggregator",
+        icon="\U0001F4F0",
+        description="Searches recent news on a topic, summarizes each article one "
+                    "by one, then a News Editor agent writes a digest with sources.",
+        run=content_aggregator.run,
+        markdown_output=True,
+        fields=(
+            InputField("topic", "Topic", "text",
+                       placeholder="e.g. Electric vehicles in India", required=True),
+            InputField("timeframe", "News from", "select", default="Past week",
+                       options=("Past day", "Past week", "Past month")),
+            InputField("articles", "Number of articles", "number",
+                       default=5, min_value=3, max_value=8),
+            InputField("style", "Digest style", "select", default="Bullet digest",
+                       options=("Bullet digest", "Newsletter", "Executive brief")),
+            InputField("depth", "Reading depth", "select",
+                       default="Fast: headlines and snippets",
+                       options=("Fast: headlines and snippets",
+                                "Slower: read full articles")),
+        ),
+    ),
 ]
 
 # Agents you plan to add later (shown as "Coming soon" in the sidebar)
 PLANNED = [
-    "Content Aggregator",
     "Deep Research Agent",
     "Market Research",
     "Price Deal Finder",
