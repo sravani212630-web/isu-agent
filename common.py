@@ -1,8 +1,9 @@
+import urllib.parse
+
+import requests
 from crewai import LLM
 from crewai.tools import tool
 from ddgs import DDGS
-import requests
-import urllib.parse
 
 
 def get_llm() -> LLM:
@@ -14,11 +15,22 @@ def get_llm() -> LLM:
     )
 
 
+def search_web(query: str) -> str:
+    """Plain function: search DuckDuckGo and return titles, snippets and links."""
+    try:
+        results = DDGS().text(query, max_results=5)
+    except Exception as e:
+        return f"Search failed: {e}"
+    if not results:
+        return "No search results found."
+    return "\n\n".join(f"{r['title']}\n{r['body']}\n{r['href']}" for r in results)
+
+
 @tool("web_search")
 def web_search(query: str) -> str:
     """Search the web (DuckDuckGo) and return titles, snippets and links."""
-    results = DDGS().text(query, max_results=5)
-    return "\n\n".join(f"{r['title']}\n{r['body']}\n{r['href']}" for r in results)
+    return search_web(query)
+
 
 def generate_image(prompt: str, filename: str = "output.png") -> str:
     """Send a text prompt to a free image service and save the picture."""
