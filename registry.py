@@ -9,6 +9,7 @@ from agents import (
     multi_agent_flow,
     content_aggregator,
     price_deal_finder,
+    saas_pricing,
 )
 
 
@@ -188,13 +189,42 @@ AGENTS = [
                        "textarea", placeholder="https://..."),
         ),
     ),
+    AgentSpec(
+        key="saaspricing",
+        name="SaaS Pricing",
+        icon="\U0001F4B0",
+        description="Calculates the monthly subscription price you need from your "
+                    "costs, target margin and subscriber estimate (in code), then a "
+                    "Pricing Strategist agent explains it and suggests plan packaging.",
+        run=saas_pricing.run,
+        markdown_output=True,
+        fields=(
+            InputField("product_name", "Product name (optional)", "text",
+                       placeholder="e.g. InvoiceEasy"),
+            InputField("category", "What kind of SaaS? (optional)", "text",
+                       placeholder="e.g. invoicing tool for freelancers"),
+            InputField("currency", "Currency", "select", default="USD",
+                       options=("USD", "INR", "GBP", "EUR")),
+            InputField("subscribers", "Expected subscribers", "number",
+                       default=200, min_value=1, max_value=1000000),
+            InputField("fixed_costs", "Fixed monthly costs (hosting, salaries, tools)",
+                       "number", default=5000, min_value=0, max_value=100000000),
+            InputField("variable_cost", "Variable cost per subscriber per month",
+                       "text", default="2.00", placeholder="e.g. 2.50"),
+            InputField("payment_fee", "Payment processing fee (% of revenue)",
+                       "text", default="2.9", placeholder="e.g. 2.9"),
+            InputField("margin", "Target profit margin (%)", "number",
+                       default=60, min_value=5, max_value=90),
+            InputField("market_check", "Check market pricing on the web", "select",
+                       default="No", options=("No", "Yes")),
+        ),
+    ),
 ]
 
 # Agents you plan to add later (shown as "Coming soon" in the sidebar)
 PLANNED = [
     "Deep Research Agent",
     "Market Research",
-    "SaaS Pricing",
 ]
 
 
